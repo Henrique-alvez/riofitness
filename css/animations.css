@@ -1,0 +1,298 @@
+/* ==========================================================================
+   RIO FITNESS ACADEMIA - ADVANCED ANIMATIONS & INTERACTIONS
+   GSAP hooks, keyframes, transitions, magnetic states, and glow effects
+   ========================================================================== */
+
+/* Cinematic Opening Loader */
+.cinematic-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #050505;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s cubic-bezier(0.77, 0, 0.175, 1), visibility 0.8s ease;
+}
+
+.cinematic-loader.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-brand-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.loader-logo-svg {
+  width: 220px;
+  filter: drop-shadow(0 0 25px rgba(255, 106, 0, 0.7));
+  animation: logo-breathe 2s infinite ease-in-out;
+}
+
+.loader-bar-wrap {
+  width: 200px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  margin-top: 28px;
+  overflow: hidden;
+  position: relative;
+}
+
+.loader-bar-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #FF9900, #FF5500);
+  box-shadow: 0 0 12px #FF6A00;
+  border-radius: 4px;
+  animation: loader-fill-anim 1.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.loader-tagline {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 4px;
+  color: var(--primary);
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fade-in-up 0.8s 0.4s forwards ease;
+}
+
+/* Staggered Word Reveal Elements */
+.reveal-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(35px) rotate(2deg);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.reveal-word.revealed {
+  opacity: 1;
+  transform: translateY(0) rotate(0deg);
+}
+
+/* Glow Sweep Animation on Key Words */
+.glow-sweep {
+  background: linear-gradient(90deg, #FFFFFF 0%, #FF8533 25%, #FF5500 50%, #FFAE19 75%, #FFFFFF 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: sweep-gradient 4s linear infinite;
+}
+
+/* Custom Interactive Cursor Glow (Desktop Only) */
+.custom-cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 106, 0, 0.09) 0%, transparent 65%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 999;
+  mix-blend-mode: screen;
+  transition: width 0.3s ease, height 0.3s ease, background 0.3s ease;
+}
+
+.custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  box-shadow: 0 0 10px var(--primary);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  transition: transform 0.1s ease;
+}
+
+.cursor-hover .custom-cursor-glow {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(255, 106, 0, 0.15) 0%, transparent 70%);
+}
+
+.cursor-hover .custom-cursor-dot {
+  transform: translate(-50%, -50%) scale(2);
+  background-color: #FFFFFF;
+  box-shadow: 0 0 15px #FF6A00;
+}
+
+/* Interactive Magnetic Button Effect */
+.magnetic-btn {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Scroll Triggered Elements */
+.scroll-fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-fade-up.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-fade-left {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-fade-left.in-view {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.scroll-fade-right {
+  opacity: 0;
+  transform: translateX(50px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-fade-right.in-view {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.scroll-zoom-in {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-zoom-in.in-view {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Biomechanical Flexion Arc & Bicep Contraction Glow */
+.bicep-flex-mesh {
+  position: absolute;
+  top: 38%;
+  right: 28%;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 106, 0, 0.4) 0%, rgba(255, 70, 0, 0.1) 40%, transparent 70%);
+  filter: blur(15px);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: bicep-pump 3.6s infinite ease-in-out;
+}
+
+/* Dumbbell Weight Floating Sparks */
+.dumbbell-spark-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* Keyframes */
+@keyframes logo-breathe {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 20px rgba(255, 106, 0, 0.5));
+  }
+  50% {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 35px rgba(255, 106, 0, 0.8));
+  }
+}
+
+@keyframes loader-fill-anim {
+  0% {
+    width: 0%;
+  }
+  40% {
+    width: 60%;
+  }
+  80% {
+    width: 88%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sweep-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes bicep-pump {
+  0%, 100% {
+    transform: scale(0.9) translate(0, 0);
+    opacity: 0.3;
+  }
+  45%, 55% {
+    transform: scale(1.3) translate(-8px, -12px);
+    opacity: 0.85;
+    filter: blur(12px);
+  }
+}
+
+/* Reduced Motion Mode Support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .cinematic-loader {
+    display: none !important;
+  }
+  
+  .scroll-fade-up,
+  .scroll-fade-left,
+  .scroll-fade-right,
+  .scroll-zoom-in,
+  .reveal-word {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  
+  .custom-cursor-glow,
+  .custom-cursor-dot {
+    display: none !important;
+  }
+}

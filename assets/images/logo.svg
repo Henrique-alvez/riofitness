@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 100" width="100%" height="100%">
+  <defs>
+    <linearGradient id="rioOrangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF8A00" />
+      <stop offset="50%" stop-color="#FF6A00" />
+      <stop offset="100%" stop-color="#E54E00" />
+    </linearGradient>
+    <linearGradient id="rioGlowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF9D3B" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#FF5100" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Silhouette Icon Container -->
+  <g transform="translate(10, 8)">
+    <!-- Glowing background arch -->
+    <path d="M 12,42 C 12,18 30,5 50,5 C 70,5 88,18 88,42" fill="none" stroke="url(#rioOrangeGrad)" stroke-width="4.5" stroke-linecap="round"/>
+    <ellipse cx="50" cy="48" rx="38" ry="16" fill="rgba(255, 106, 0, 0.15)" filter="url(#neonGlow)"/>
+
+    <!-- Athlete Silhouette -->
+    <!-- Head & Cap/Hair -->
+    <circle cx="50" cy="20" r="7.5" fill="#FFFFFF"/>
+    
+    <!-- Torso and muscular neck -->
+    <path d="M 44,27 C 41,29 36,33 32,37 C 34,45 36,54 38,62 C 43,64 57,64 62,62 C 64,54 66,45 68,37 C 64,33 59,29 56,27 Z" fill="#FFFFFF"/>
+    
+    <!-- Left Arm Lifting Dumbbell -->
+    <path d="M 33,37 C 27,33 22,28 20,22 C 22,20 26,20 29,23 C 33,26 36,31 38,36 Z" fill="#FF7A00"/>
+    <!-- Right Arm Lifting Dumbbell -->
+    <path d="M 67,37 C 73,33 78,28 80,22 C 78,20 74,20 71,23 C 67,26 64,31 62,36 Z" fill="#FF7A00"/>
+
+    <!-- Left Weight / Dumbbell -->
+    <rect x="13" y="15" width="7" height="15" rx="2" fill="#FFFFFF"/>
+    <rect x="10" y="19" width="3" height="7" rx="1" fill="#FF8A00"/>
+    <rect x="20" y="21" width="5" height="3" fill="#E5E5E5"/>
+
+    <!-- Right Weight / Dumbbell -->
+    <rect x="80" y="15" width="7" height="15" rx="2" fill="#FFFFFF"/>
+    <rect x="87" y="19" width="3" height="7" rx="1" fill="#FF8A00"/>
+    <rect x="75" y="21" width="5" height="3" fill="#E5E5E5"/>
+
+    <!-- Belt & Waist -->
+    <path d="M 38,62 L 62,62 L 59,72 L 41,72 Z" fill="url(#rioOrangeGrad)"/>
+    <rect x="47" y="63" width="6" height="7" rx="1" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Typography -->
+  <!-- "RIO" in bold athletic display font -->
+  <text x="110" y="44" font-family="'Montserrat', 'Teko', 'Impact', sans-serif" font-weight="900" font-size="34" letter-spacing="1.5" fill="#FFFFFF">
+    RIO <tspan fill="url(#rioOrangeGrad)">FITNESS</tspan>
+  </text>
+  
+  <!-- "ACADEMIA" subtitle with track spacing -->
+  <text x="112" y="66" font-family="'Montserrat', 'Oswald', sans-serif" font-weight="700" font-size="14" letter-spacing="7" fill="#E0E0E0">
+    ACADEMIA
+  </text>
+
+  <!-- Dynamic Orange Accent Underline Bar -->
+  <polygon points="112,74 250,74 240,78 112,78" fill="url(#rioOrangeGrad)"/>
+  <circle cx="258" cy="76" r="3" fill="#FF8A00"/>
+</svg>
